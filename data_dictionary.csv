@@ -1,0 +1,51 @@
+column,type,description,fill_rate_pct
+mutation_id,string,"Transaction (disposition) identifier assigned by TEMANASHI: consecutive source rows sharing mutation date, price, mutation type, commune and disposition number form one transaction. Format FR<year>-<sequence>.",100.0
+disposition_no,string,"Disposition number within the deed (No disposition), as published. One deed can contain several dispositions.",100.0
+mutation_date,date,"Date of the transaction (Date mutation), ISO format.",100.0
+mutation_year,integer,Year of mutation_date.,100.0
+mutation_type_en,string,"Transaction type in English: Sale, Off-plan sale (VEFA), Building-land sale, Auction sale, Exchange, Expropriation.",100.0
+mutation_type_fr,string,Transaction type in the original French (Nature mutation).,100.0
+price_eur,number,"Transaction price in EUR (Valeur fonciere) for the whole disposition; repeated on every row of the disposition. Declared price from the notarial deed, as published by DGFiP.",98.83
+price_usd,number,price_eur converted at the ECB annual-average reference rate for the mutation year (2026: mean of Jan-Jun monthly averages).,98.83
+usd_rate_applied,number,"ECB reference rate applied (USD per EUR): 2024 = 1.0824, 2025 = 1.1300, 2026 = 1.1670.",100.0
+street_number,string,Street number (No voie).,63.42
+street_suffix,string,Street-number suffix (B/T/Q: bis/ter/quater).,4.5
+street_type,string,"Street type as published (Type de voie, e.g. RUE, AV). French original.",61.37
+street_code,string,Street code (Code voie).,99.46
+street_name,string,Street name (Voie). French original.,99.46
+postal_code,string,Postal code (Code postal).,99.46
+commune_name,string,Municipality name (Commune). French original.,100.0
+commune_code_insee,string,INSEE municipality code: department code + commune code (5 characters; 2A/2B for Corsica).,100.0
+department_code,string,Department code (Code departement).,100.0
+department_name,string,Department name (official French name).,100.0
+region_name,string,Region name (official French name).,100.0
+cadastral_section_prefix,string,Cadastral section prefix (Prefixe de section).,4.85
+cadastral_section,string,Cadastral section (Section).,100.0
+parcel_number,string,Cadastral parcel number (No plan).,100.0
+volume_number,string,Volume number for co-ownership volumes (No Volume).,0.23
+lot_1,string,First co-ownership lot identifier (1er lot).,30.82
+lot_1_carrez_sqm,number,Carrez-law surface of lot 1 in m2.,9.24
+lot_2,string,Second co-ownership lot identifier (2eme lot).,9.45
+lot_2_carrez_sqm,number,Carrez-law surface of lot 2 in m2.,2.98
+lot_3,string,Third co-ownership lot identifier (3eme lot).,1.65
+lot_3_carrez_sqm,number,Carrez-law surface of lot 3 in m2.,0.33
+lot_4,string,Fourth co-ownership lot identifier (4eme lot).,0.54
+lot_4_carrez_sqm,number,Carrez-law surface of lot 4 in m2.,0.08
+lot_5,string,Fifth co-ownership lot identifier (5eme lot).,0.24
+lot_5_carrez_sqm,number,Carrez-law surface of lot 5 in m2.,0.03
+lot_count,integer,Number of co-ownership lots in the disposition (Nombre de lots).,100.0
+property_type_code,string,"Property type code (Code type local): 1 house, 2 apartment, 3 outbuilding/annex, 4 commercial/industrial or similar. Blank for land-only rows.",59.61
+property_type_en,string,Property type in English.,59.61
+property_type_fr,string,Property type in the original French (Type local).,59.61
+property_id,string,Property (local) identifier (Identifiant local).,0.0
+built_area_sqm,number,Real built area of this row's property in m2 (Surface reelle bati).,59.54
+main_rooms,integer,Number of main rooms (Nombre pieces principales).,59.54
+land_use_code,string,"Land-use (culture) code as published (Nature culture), e.g. S, T, AB, VI.",68.73
+land_use_en,string,Land-use category in English (DGFiP culture-code definitions).,68.62
+land_use_special_code,string,Special land-use code as published (Nature culture speciale).,4.5
+land_area_sqm,number,Land (parcel) area of this row in m2 (Surface terrain).,68.73
+disposition_built_area_sqm,number,Sum of built_area_sqm over all rows of the disposition.,69.65
+disposition_land_area_sqm,number,Sum of land_area_sqm over all rows of the disposition.,69.71
+disposition_row_count,integer,Number of source rows (lots/parcels) in the disposition.,100.0
+price_per_sqm_built_eur,number,"price_eur / disposition_built_area_sqm, when the disposition has built area. Basis: whole-disposition price over total built area.",69.06
+price_per_sqm_land_eur,number,"price_eur / disposition_land_area_sqm, only for dispositions with no built area (land-only).",24.83
